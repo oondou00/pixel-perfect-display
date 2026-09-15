@@ -10,14 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BoutiquesRouteImport } from './routes/boutiques'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as TarifsRouteImport } from './routes/tarifs'
+import { Route as AuthenticatedMaBoutiqueRouteImport } from './routes/_authenticated/ma-boutique'
+import { Route as AuthenticatedMesProduitsRouteImport } from './routes/_authenticated/mes-produits'
+import { Route as AuthenticatedTableauDeBordRouteImport } from './routes/_authenticated/tableau-de-bord'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BoutiquesRoute = BoutiquesRouteImport.update({
@@ -40,40 +54,100 @@ const TarifsRoute = TarifsRouteImport.update({
   path: '/tarifs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedMaBoutiqueRoute = AuthenticatedMaBoutiqueRouteImport.update({
+  id: '/ma-boutique',
+  path: '/ma-boutique',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMesProduitsRoute =
+  AuthenticatedMesProduitsRouteImport.update({
+    id: '/mes-produits',
+    path: '/mes-produits',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTableauDeBordRoute =
+  AuthenticatedTableauDeBordRouteImport.update({
+    id: '/tableau-de-bord',
+    path: '/tableau-de-bord',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/boutiques': typeof BoutiquesRoute
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
   '/tarifs': typeof TarifsRoute
+  '/ma-boutique': typeof AuthenticatedMaBoutiqueRoute
+  '/mes-produits': typeof AuthenticatedMesProduitsRoute
+  '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/boutiques': typeof BoutiquesRoute
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
   '/tarifs': typeof TarifsRoute
+  '/ma-boutique': typeof AuthenticatedMaBoutiqueRoute
+  '/mes-produits': typeof AuthenticatedMesProduitsRoute
+  '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/boutiques': typeof BoutiquesRoute
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
   '/tarifs': typeof TarifsRoute
+  '/_authenticated/ma-boutique': typeof AuthenticatedMaBoutiqueRoute
+  '/_authenticated/mes-produits': typeof AuthenticatedMesProduitsRoute
+  '/_authenticated/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/boutiques' | '/connexion' | '/inscription' | '/tarifs'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/boutiques'
+    | '/connexion'
+    | '/inscription'
+    | '/tarifs'
+    | '/ma-boutique'
+    | '/mes-produits'
+    | '/tableau-de-bord'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/boutiques' | '/connexion' | '/inscription' | '/tarifs'
+  to:
+    | '/'
+    | '/auth'
+    | '/boutiques'
+    | '/connexion'
+    | '/inscription'
+    | '/tarifs'
+    | '/ma-boutique'
+    | '/mes-produits'
+    | '/tableau-de-bord'
   id:
-    '__root__' | '/' | '/boutiques' | '/connexion' | '/inscription' | '/tarifs'
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/boutiques'
+    | '/connexion'
+    | '/inscription'
+    | '/tarifs'
+    | '/_authenticated/ma-boutique'
+    | '/_authenticated/mes-produits'
+    | '/_authenticated/tableau-de-bord'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   BoutiquesRoute: typeof BoutiquesRoute
   ConnexionRoute: typeof ConnexionRoute
   InscriptionRoute: typeof InscriptionRoute
@@ -87,6 +161,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/boutiques': {
@@ -117,11 +205,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TarifsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/ma-boutique': {
+      id: '/_authenticated/ma-boutique'
+      path: '/ma-boutique'
+      fullPath: '/ma-boutique'
+      preLoaderRoute: typeof AuthenticatedMaBoutiqueRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mes-produits': {
+      id: '/_authenticated/mes-produits'
+      path: '/mes-produits'
+      fullPath: '/mes-produits'
+      preLoaderRoute: typeof AuthenticatedMesProduitsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tableau-de-bord': {
+      id: '/_authenticated/tableau-de-bord'
+      path: '/tableau-de-bord'
+      fullPath: '/tableau-de-bord'
+      preLoaderRoute: typeof AuthenticatedTableauDeBordRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedMaBoutiqueRoute: typeof AuthenticatedMaBoutiqueRoute
+  AuthenticatedMesProduitsRoute: typeof AuthenticatedMesProduitsRoute
+  AuthenticatedTableauDeBordRoute: typeof AuthenticatedTableauDeBordRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedMaBoutiqueRoute: AuthenticatedMaBoutiqueRoute,
+  AuthenticatedMesProduitsRoute: AuthenticatedMesProduitsRoute,
+  AuthenticatedTableauDeBordRoute: AuthenticatedTableauDeBordRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   BoutiquesRoute: BoutiquesRoute,
   ConnexionRoute: ConnexionRoute,
   InscriptionRoute: InscriptionRoute,
