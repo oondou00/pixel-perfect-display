@@ -16,6 +16,8 @@ import { Route as BoutiquesRouteImport } from './routes/boutiques'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as TarifsRouteImport } from './routes/tarifs'
+import { Route as AuthenticatedMaBoutiqueRouteImport } from './routes/_authenticated/ma-boutique'
+import { Route as AuthenticatedMesProduitsRouteImport } from './routes/_authenticated/mes-produits'
 import { Route as AuthenticatedTableauDeBordRouteImport } from './routes/_authenticated/tableau-de-bord'
 
 const IndexRoute = IndexRouteImport.update({
@@ -52,6 +54,17 @@ const TarifsRoute = TarifsRouteImport.update({
   path: '/tarifs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedMaBoutiqueRoute = AuthenticatedMaBoutiqueRouteImport.update({
+  id: '/ma-boutique',
+  path: '/ma-boutique',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMesProduitsRoute =
+  AuthenticatedMesProduitsRouteImport.update({
+    id: '/mes-produits',
+    path: '/mes-produits',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedTableauDeBordRoute =
   AuthenticatedTableauDeBordRouteImport.update({
     id: '/tableau-de-bord',
@@ -66,6 +79,8 @@ export interface FileRoutesByFullPath {
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
   '/tarifs': typeof TarifsRoute
+  '/ma-boutique': typeof AuthenticatedMaBoutiqueRoute
+  '/mes-produits': typeof AuthenticatedMesProduitsRoute
   '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
 }
 export interface FileRoutesByTo {
@@ -75,6 +90,8 @@ export interface FileRoutesByTo {
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
   '/tarifs': typeof TarifsRoute
+  '/ma-boutique': typeof AuthenticatedMaBoutiqueRoute
+  '/mes-produits': typeof AuthenticatedMesProduitsRoute
   '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
 }
 export interface FileRoutesById {
@@ -86,6 +103,8 @@ export interface FileRoutesById {
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
   '/tarifs': typeof TarifsRoute
+  '/_authenticated/ma-boutique': typeof AuthenticatedMaBoutiqueRoute
+  '/_authenticated/mes-produits': typeof AuthenticatedMesProduitsRoute
   '/_authenticated/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
 }
 export interface FileRouteTypes {
@@ -97,6 +116,8 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/inscription'
     | '/tarifs'
+    | '/ma-boutique'
+    | '/mes-produits'
     | '/tableau-de-bord'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -106,6 +127,8 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/inscription'
     | '/tarifs'
+    | '/ma-boutique'
+    | '/mes-produits'
     | '/tableau-de-bord'
   id:
     | '__root__'
@@ -116,6 +139,8 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/inscription'
     | '/tarifs'
+    | '/_authenticated/ma-boutique'
+    | '/_authenticated/mes-produits'
     | '/_authenticated/tableau-de-bord'
   fileRoutesById: FileRoutesById
 }
@@ -180,6 +205,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TarifsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/ma-boutique': {
+      id: '/_authenticated/ma-boutique'
+      path: '/ma-boutique'
+      fullPath: '/ma-boutique'
+      preLoaderRoute: typeof AuthenticatedMaBoutiqueRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mes-produits': {
+      id: '/_authenticated/mes-produits'
+      path: '/mes-produits'
+      fullPath: '/mes-produits'
+      preLoaderRoute: typeof AuthenticatedMesProduitsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/tableau-de-bord': {
       id: '/_authenticated/tableau-de-bord'
       path: '/tableau-de-bord'
@@ -191,10 +230,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedMaBoutiqueRoute: typeof AuthenticatedMaBoutiqueRoute
+  AuthenticatedMesProduitsRoute: typeof AuthenticatedMesProduitsRoute
   AuthenticatedTableauDeBordRoute: typeof AuthenticatedTableauDeBordRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedMaBoutiqueRoute: AuthenticatedMaBoutiqueRoute,
+  AuthenticatedMesProduitsRoute: AuthenticatedMesProduitsRoute,
   AuthenticatedTableauDeBordRoute: AuthenticatedTableauDeBordRoute,
 }
 
