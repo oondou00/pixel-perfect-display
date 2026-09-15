@@ -77,11 +77,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Sunu-Boutique" },
+      {
+        name: "description",
+        content: "Créez votre boutique en ligne et vendez via WhatsApp.",
+      },
+      { name: "author", content: "Sunucode" },
+      { property: "og:title", content: "Sunu-Boutique" },
+      {
+        property: "og:description",
+        content: "Créez votre boutique en ligne et vendez via WhatsApp.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
