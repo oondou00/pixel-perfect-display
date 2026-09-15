@@ -14,7 +14,211 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      boutiques: {
+        Row: {
+          actif: boolean
+          bio: string | null
+          categorie: string | null
+          created_at: string
+          id: string
+          logo_url: string | null
+          nom: string
+          slug: string
+          updated_at: string
+          user_id: string
+          ville: string | null
+          whatsapp: string
+        }
+        Insert: {
+          actif?: boolean
+          bio?: string | null
+          categorie?: string | null
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          nom: string
+          slug: string
+          updated_at?: string
+          user_id: string
+          ville?: string | null
+          whatsapp: string
+        }
+        Update: {
+          actif?: boolean
+          bio?: string | null
+          categorie?: string | null
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          nom?: string
+          slug?: string
+          updated_at?: string
+          user_id?: string
+          ville?: string | null
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      categories: {
+        Row: {
+          boutique_id: string
+          created_at: string
+          id: string
+          nom: string
+          position: number
+        }
+        Insert: {
+          boutique_id: string
+          created_at?: string
+          id?: string
+          nom: string
+          position?: number
+        }
+        Update: {
+          boutique_id?: string
+          created_at?: string
+          id?: string
+          nom?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "categories_boutique_id_fkey"
+            columns: ["boutique_id"]
+            isOneToOne: false
+            referencedRelation: "boutiques"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clics_whatsapp: {
+        Row: {
+          boutique_id: string
+          created_at: string
+          id: string
+          produit_id: string | null
+        }
+        Insert: {
+          boutique_id: string
+          created_at?: string
+          id?: string
+          produit_id?: string | null
+        }
+        Update: {
+          boutique_id?: string
+          created_at?: string
+          id?: string
+          produit_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clics_whatsapp_boutique_id_fkey"
+            columns: ["boutique_id"]
+            isOneToOne: false
+            referencedRelation: "boutiques"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clics_whatsapp_produit_id_fkey"
+            columns: ["produit_id"]
+            isOneToOne: false
+            referencedRelation: "produits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      produits: {
+        Row: {
+          boutique_id: string
+          categorie_id: string | null
+          created_at: string
+          description: string | null
+          disponible: boolean
+          id: string
+          image_url: string | null
+          prix: number
+          reference: string | null
+          titre: string
+          updated_at: string
+        }
+        Insert: {
+          boutique_id: string
+          categorie_id?: string | null
+          created_at?: string
+          description?: string | null
+          disponible?: boolean
+          id?: string
+          image_url?: string | null
+          prix?: number
+          reference?: string | null
+          titre: string
+          updated_at?: string
+        }
+        Update: {
+          boutique_id?: string
+          categorie_id?: string | null
+          created_at?: string
+          description?: string | null
+          disponible?: boolean
+          id?: string
+          image_url?: string | null
+          prix?: number
+          reference?: string | null
+          titre?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "produits_boutique_id_fkey"
+            columns: ["boutique_id"]
+            isOneToOne: false
+            referencedRelation: "boutiques"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "produits_categorie_id_fkey"
+            columns: ["categorie_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      variantes: {
+        Row: {
+          created_at: string
+          id: string
+          produit_id: string
+          stock: number
+          type: string
+          valeur: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          produit_id: string
+          stock?: number
+          type: string
+          valeur: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          produit_id?: string
+          stock?: number
+          type?: string
+          valeur?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "variantes_produit_id_fkey"
+            columns: ["produit_id"]
+            isOneToOne: false
+            referencedRelation: "produits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
