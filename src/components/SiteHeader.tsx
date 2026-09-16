@@ -1,6 +1,9 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Menu, X, LayoutDashboard } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 
 const links = [
   { to: "/", label: "Accueil" },
@@ -10,6 +13,17 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  async function deconnexion() {
+    setOpen(false);
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur">
@@ -33,18 +47,38 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <Link
-            to="/connexion"
-            className="text-sm font-medium text-foreground transition-colors hover:text-primary"
-          >
-            Connexion
-          </Link>
-          <Link
-            to="/inscription"
-            className="gradient-warm rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground shadow-warm"
-          >
-            Créer ma boutique
-          </Link>
+          {user ? (
+            <>
+              <button
+                type="button"
+                onClick={() => void deconnexion()}
+                className="text-sm font-medium text-foreground transition-colors hover:text-primary"
+              >
+                Déconnexion
+              </button>
+              <Link
+                to="/tableau-de-bord"
+                className="gradient-warm inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground shadow-warm"
+              >
+                <LayoutDashboard className="size-4" /> Mon espace
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/auth"
+                className="text-sm font-medium text-foreground transition-colors hover:text-primary"
+              >
+                Connexion
+              </Link>
+              <Link
+                to="/auth"
+                className="gradient-warm rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground shadow-warm"
+              >
+                Créer ma boutique
+              </Link>
+            </>
+          )}
         </nav>
 
         <button
@@ -59,7 +93,7 @@ export function SiteHeader() {
 
       {open && (
         <nav className="flex flex-col gap-1 border-t border-border bg-card px-4 py-3 md:hidden">
-          {[...links, { to: "/connexion", label: "Connexion" } as const].map((l) => (
+          {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
@@ -69,13 +103,41 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <Link
-            to="/inscription"
-            onClick={() => setOpen(false)}
-            className="gradient-warm mt-1 rounded-lg px-3 py-2 text-center text-sm font-semibold text-primary-foreground"
-          >
-            Créer ma boutique
-          </Link>
+          {user ? (
+            <>
+              <Link
+                to="/tableau-de-bord"
+                onClick={() => setOpen(false)}
+                className="gradient-warm mt-1 rounded-lg px-3 py-2 text-center text-sm font-semibold text-primary-foreground"
+              >
+                Mon espace
+              </Link>
+              <button
+                type="button"
+                onClick={() => void deconnexion()}
+                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-foreground hover:bg-muted"
+              >
+                Déconnexion
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/auth"
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
+              >
+                Connexion
+              </Link>
+              <Link
+                to="/auth"
+                onClick={() => setOpen(false)}
+                className="gradient-warm mt-1 rounded-lg px-3 py-2 text-center text-sm font-semibold text-primary-foreground"
+              >
+                Créer ma boutique
+              </Link>
+            </>
+          )}
         </nav>
       )}
     </header>

@@ -12,7 +12,7 @@ export function SiteFooter() {
           <Link to="/boutiques" className="hover:text-primary">
             Annuaire
           </Link>
-          <Link to="/inscription" className="hover:text-primary">
+          <Link to="/auth" className="hover:text-primary">
             Inscription
           </Link>
         </div>
