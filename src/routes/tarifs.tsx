@@ -92,7 +92,7 @@ function Tarifs() {
               ))}
             </ul>
             <Link
-              to="/inscription"
+              to="/auth"
               className={
                 f.vedette
                   ? "gradient-warm mt-6 block rounded-full px-5 py-2.5 text-center text-sm font-semibold text-primary-foreground"

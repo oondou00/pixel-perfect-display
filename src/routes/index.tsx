@@ -66,7 +66,7 @@ function Accueil() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/inscription"
+                to="/auth"
                 className="gradient-warm rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground shadow-warm"
               >
                 Créer ma boutique
@@ -169,7 +169,7 @@ function Accueil() {
             Formule d'essai gratuite, puis à partir de 2 500 FCFA par mois.
           </p>
           <Link
-            to="/inscription"
+            to="/auth"
             className="gradient-warm mt-7 inline-block rounded-full px-7 py-3 text-sm font-semibold text-primary-foreground shadow-warm"
           >
             Commencer maintenant

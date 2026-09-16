@@ -13,8 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BoutiquesRouteImport } from './routes/boutiques'
-import { Route as ConnexionRouteImport } from './routes/connexion'
-import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as TarifsRouteImport } from './routes/tarifs'
 import { Route as AuthenticatedMaBoutiqueRouteImport } from './routes/_authenticated/ma-boutique'
 import { Route as AuthenticatedMesProduitsRouteImport } from './routes/_authenticated/mes-produits'
@@ -37,16 +35,6 @@ const AuthRoute = AuthRouteImport.update({
 const BoutiquesRoute = BoutiquesRouteImport.update({
   id: '/boutiques',
   path: '/boutiques',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConnexionRoute = ConnexionRouteImport.update({
-  id: '/connexion',
-  path: '/connexion',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InscriptionRoute = InscriptionRouteImport.update({
-  id: '/inscription',
-  path: '/inscription',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TarifsRoute = TarifsRouteImport.update({
@@ -76,8 +64,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/boutiques': typeof BoutiquesRoute
-  '/connexion': typeof ConnexionRoute
-  '/inscription': typeof InscriptionRoute
   '/tarifs': typeof TarifsRoute
   '/ma-boutique': typeof AuthenticatedMaBoutiqueRoute
   '/mes-produits': typeof AuthenticatedMesProduitsRoute
@@ -87,8 +73,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/boutiques': typeof BoutiquesRoute
-  '/connexion': typeof ConnexionRoute
-  '/inscription': typeof InscriptionRoute
   '/tarifs': typeof TarifsRoute
   '/ma-boutique': typeof AuthenticatedMaBoutiqueRoute
   '/mes-produits': typeof AuthenticatedMesProduitsRoute
@@ -100,8 +84,6 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/boutiques': typeof BoutiquesRoute
-  '/connexion': typeof ConnexionRoute
-  '/inscription': typeof InscriptionRoute
   '/tarifs': typeof TarifsRoute
   '/_authenticated/ma-boutique': typeof AuthenticatedMaBoutiqueRoute
   '/_authenticated/mes-produits': typeof AuthenticatedMesProduitsRoute
@@ -113,8 +95,6 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/boutiques'
-    | '/connexion'
-    | '/inscription'
     | '/tarifs'
     | '/ma-boutique'
     | '/mes-produits'
@@ -124,8 +104,6 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/boutiques'
-    | '/connexion'
-    | '/inscription'
     | '/tarifs'
     | '/ma-boutique'
     | '/mes-produits'
@@ -136,8 +114,6 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/boutiques'
-    | '/connexion'
-    | '/inscription'
     | '/tarifs'
     | '/_authenticated/ma-boutique'
     | '/_authenticated/mes-produits'
@@ -149,8 +125,6 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   BoutiquesRoute: typeof BoutiquesRoute
-  ConnexionRoute: typeof ConnexionRoute
-  InscriptionRoute: typeof InscriptionRoute
   TarifsRoute: typeof TarifsRoute
 }
 
@@ -182,20 +156,6 @@ declare module '@tanstack/react-router' {
       path: '/boutiques'
       fullPath: '/boutiques'
       preLoaderRoute: typeof BoutiquesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/connexion': {
-      id: '/connexion'
-      path: '/connexion'
-      fullPath: '/connexion'
-      preLoaderRoute: typeof ConnexionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inscription': {
-      id: '/inscription'
-      path: '/inscription'
-      fullPath: '/inscription'
-      preLoaderRoute: typeof InscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tarifs': {
@@ -249,8 +209,6 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   BoutiquesRoute: BoutiquesRoute,
-  ConnexionRoute: ConnexionRoute,
-  InscriptionRoute: InscriptionRoute,
   TarifsRoute: TarifsRoute,
 }
 export const routeTree = rootRouteImport
